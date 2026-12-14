@@ -1,0 +1,346 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f7fb;
+    color: #222;
+}
+
+.navbar {
+    background-color: #172554;
+    color: white;
+    padding: 20px 8%;
+}
+
+.hero {
+    text-align: center;
+    padding: 90px 20px;
+}
+
+.hero h1 {
+    font-size: 38px;
+    color: #172554;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    font-size: 18px;
+    margin-bottom: 30px;
+    line-height: 1.6;
+}
+
+.btn {
+    display: inline-block;
+    background-color: #2563eb;
+    color: white;
+    padding: 14px 28px;
+    text-decoration: none;
+    border-radius: 6px;
+}
+
+.btn:hover {
+    background-color: #1d4ed8;
+}
+
+.features {
+    text-align: center;
+    padding: 40px 8%;
+}
+
+.features h2 {
+    margin-bottom: 30px;
+}
+
+.feature-container {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+.feature-card {
+    background: white;
+    padding: 30px;
+    width: 280px;
+    border-radius: 10px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+}
+
+.feature-card h3 {
+    color: #1d4ed8;
+    margin-bottom: 15px;
+}
+
+
+.upload-section {
+    max-width: 750px;
+    margin: 50px auto;
+    padding: 35px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+}
+
+.upload-section h1 {
+    text-align: center;
+    color: #172554;
+    margin-bottom: 15px;
+}
+
+.upload-section p {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.upload-section label {
+    display: block;
+    margin: 20px 0 10px;
+    font-weight: bold;
+}
+
+.upload-section input,
+.upload-section textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 15px;
+}
+
+.upload-section textarea {
+    resize: vertical;
+    margin-bottom: 20px;
+}
+
+.upload-section button {
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+
+.resume-text {
+    background-color: #f4f7fb;
+    padding: 20px;
+    margin: 15px 0 25px;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+    max-height: 350px;
+    overflow-y: auto;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.resume-text pre {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+}
+
+.upload-section h3 {
+    color: #172554;
+    margin-top: 25px;
+}
+
+
+
+.result-card {
+    background-color: white;
+    padding: 25px;
+    margin: 20px 0;
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+}
+
+.result-card h1 {
+    color: #2563eb;
+    font-size: 42px;
+    margin-top: 10px;
+}
+
+.result-card h2 {
+    color: #2563eb;
+    margin-top: 10px;
+}
+
+.result-container {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.result-container .result-card {
+    flex: 1;
+    min-width: 200px;
+}
+
+.skill-section {
+    background-color: white;
+    padding: 25px;
+    margin: 20px 0;
+    border-radius: 10px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+}
+
+.skill-section h3 {
+    color: #172554;
+    margin-bottom: 20px;
+}
+
+.skill-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.matched-skill {
+    background-color: #dcfce7;
+    color: #166534;
+    padding: 8px 15px;
+    border-radius: 20px;
+}
+
+.missing-skill {
+    background-color: #fee2e2;
+    color: #991b1b;
+    padding: 8px 15px;
+    border-radius: 20px;
+}
+
+
+
+
+.suggestion-card {
+    background-color: #f4f7fb;
+    padding: 18px;
+    margin-bottom: 15px;
+    border-left: 4px solid #2563eb;
+    border-radius: 6px;
+}
+
+.suggestion-card h4 {
+    color: #1d4ed8;
+    margin-bottom: 8px;
+}
+
+.suggestion-card p {
+    line-height: 1.6;
+}
+
+
+
+.save-status {
+    background-color: #dcfce7;
+    color: #166534;
+    padding: 15px;
+    margin: 20px 0;
+    border: 1px solid #86efac;
+    border-radius: 8px;
+    font-weight: bold;
+    text-align: center;
+}
+
+
+
+.history-table {
+    width: 100%;
+    overflow-x: auto;
+    margin: 25px 0;
+}
+
+.history-table table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: white;
+}
+
+.history-table th,
+.history-table td {
+    padding: 14px;
+    border: 1px solid #ddd;
+    text-align: left;
+    min-width: 110px;
+    overflow-wrap: anywhere;
+}
+
+.history-table th {
+    background-color: #172554;
+    color: white;
+}
+
+.history-table tr:nth-child(even) {
+    background-color: #f4f7fb;
+}
+
+
+
+.nav-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.nav-link {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.nav-link:hover {
+    color: #93c5fd;
+}
+
+
+
+
+.stats-container {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin: 30px 0;
+}
+
+.stats-card {
+    background-color: white;
+    padding: 25px;
+    flex: 1;
+    min-width: 180px;
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+}
+
+.stats-card h3 {
+    color: #172554;
+    font-size: 16px;
+    margin-bottom: 15px;
+}
+
+.stats-card h2 {
+    color: #2563eb;
+    font-size: 30px;
+}
+
+
+.delete-btn {
+    background-color: #dc2626;
+    color: white;
+    padding: 8px 15px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-top: 10px;
+    font-size: 14px;
+}
+
+.delete-btn:hover {
+    background-color: #991b1b;
+}

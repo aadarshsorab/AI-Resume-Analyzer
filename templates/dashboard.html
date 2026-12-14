@@ -1,0 +1,122 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Analysis Dashboard</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <h2>AI Resume Analyzer</h2>
+    </nav>
+
+    <section class="upload-section">
+
+        <h1>Analysis Dashboard</h1>
+
+        <p>Overview of your resume analysis activities.</p>
+
+        <!-- Dashboard Statistics -->
+        <div class="stats-container">
+
+            <div class="stats-card">
+                <h3>Total Resumes Analyzed</h3>
+                <h2>{{ stats.total_resumes }}</h2>
+            </div>
+
+            <div class="stats-card">
+                <h3>Average Match Score</h3>
+                <h2>{{ "%.2f"|format(stats.average_score) }}%</h2>
+            </div>
+
+            <div class="stats-card">
+                <h3>Highest Match Score</h3>
+                <h2>{{ "%.2f"|format(stats.highest_score) }}%</h2>
+            </div>
+
+        </div>
+
+        <!-- Analysis History -->
+        <h2>Previous Resume Analyses</h2>
+
+        {% if records %}
+
+        <div class="history-table">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Resume</th>
+                        <th>Match Score</th>
+                        <th>Skill Score</th>
+                        <th>Text Similarity</th>
+                        <th>Analysis Date</th>
+                        <th>Matched Skills</th>
+                        <th>Missing Skills</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for record in records %}
+
+                    <tr>
+                        <td>{{ record.id }}</td>
+                        <td>{{ record.resume_filename }}</td>
+                        <td>{{ "%.2f"|format(record.match_score) }}%</td>
+                        <td>{{ "%.2f"|format(record.skill_score) }}%</td>
+                        <td>{{ "%.2f"|format(record.text_score) }}%</td>
+                        <td>{{ record.created_at }}</td>
+                        <td>{{ record.matched_skills }}</td>
+                        <td>{{ record.missing_skills }}</td>
+                        <td>
+                            <a href="{{ url_for('analysis_details', analysis_id=record.id) }}">
+                                View Details
+                            </a>
+
+                            <form
+                               action="{{ url_for('delete_analysis_record', analysis_id=record.id) }}"
+                               method="POST"
+                               onsubmit="return confirm('Are you sure you want to delete this analysis?');">
+
+                               <button type="submit" class="delete-btn">
+                                  Delete
+                               </button>
+                            </form>
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        {% else %}
+
+        <p>No previous analysis records found.</p>
+
+        {% endif %}
+
+        <br>
+
+        <a href="/upload" class="btn">Analyze Another Resume</a>
+
+        <a href="/" class="btn">Back to Home</a>
+
+    </section>
+
+</body>
+</html>

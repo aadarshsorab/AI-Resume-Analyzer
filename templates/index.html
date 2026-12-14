@@ -1,0 +1,60 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Resume Analyzer</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <nav class="navbar">
+       <div class="nav-content">
+          <h2>AI Resume Analyzer</h2>
+
+          <a href="/dashboard" class="nav-link">
+             Analysis History
+          </a>
+      </div>
+    </nav>  
+
+    <section class="hero">
+        <h1>AI-Powered Resume Analyzer</h1>
+
+        <p>
+            Analyze your resume, identify skill gaps, and discover
+            how well your profile matches a job description.
+        </p>
+
+        <a href="/upload" class="btn">Analyze My Resume</a>
+    </section>
+
+    <section class="features">
+        <h2>What You Can Do</h2>
+
+        <div class="feature-container">
+
+            <div class="feature-card">
+                <h3>Resume Analysis</h3>
+                <p>Extract important information and skills from your resume.</p>
+            </div>
+
+            <div class="feature-card">
+                <h3>Job Matching</h3>
+                <p>Compare your resume with a job description.</p>
+            </div>
+
+            <div class="feature-card">
+                <h3>Skill Gap Analysis</h3>
+                <p>Identify missing skills and areas for improvement.</p>
+            </div>
+
+        </div>
+    </section>
+
+</body>
+</html>

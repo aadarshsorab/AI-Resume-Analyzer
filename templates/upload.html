@@ -1,0 +1,42 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Upload Resume</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <h2>AI Resume Analyzer</h2>
+    </nav>
+
+    <section class="upload-section">
+
+        <h1>Analyze Your Resume</h1>
+
+        <p>Upload your resume in PDF format and paste the job description.</p>
+
+        <form action="/analyze" method="POST" enctype="multipart/form-data">
+
+            <label>Upload Your Resume (PDF)</label>
+            <input type="file" name="resume" accept=".pdf" required>
+
+            <label>Paste Job Description</label>
+            <textarea name="job_description"
+                      placeholder="Paste the job description here..."
+                      rows="10" required></textarea>
+
+            <button type="submit" class="btn">Analyze Resume</button>
+
+        </form>
+
+    </section>
+
+</body>
+</html>

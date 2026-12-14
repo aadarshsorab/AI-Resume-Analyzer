@@ -1,0 +1,84 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Analysis Details</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <h2>AI Resume Analyzer</h2>
+    </nav>
+
+    <section class="upload-section">
+
+        <h1>Analysis Details</h1>
+
+        <p>Resume analysis record #{{ record.id }}</p>
+
+        <!-- Resume Information -->
+        <div class="result-card">
+            <h3>Resume Information</h3>
+
+            <p><strong>Filename:</strong> {{ record.resume_filename }}</p>
+
+            <p><strong>Analysis Date:</strong> {{ record.created_at }}</p>
+        </div>
+
+        <!-- Match Scores -->
+        <div class="result-card">
+            <h2>Overall Match Score</h2>
+
+            <h1>{{ "%.2f"|format(record.match_score) }}%</h1>
+        </div>
+
+        <div class="result-container">
+
+            <div class="result-card">
+                <h3>Skill Coverage</h3>
+                <h2>{{ "%.2f"|format(record.skill_score) }}%</h2>
+            </div>
+
+            <div class="result-card">
+                <h3>Text Similarity</h3>
+                <h2>{{ "%.2f"|format(record.text_score) }}%</h2>
+            </div>
+
+        </div>
+
+        <!-- Matched Skills -->
+        <div class="skill-section">
+            <h3>Matched Skills</h3>
+            <p>{{ record.matched_skills or "No matched skills" }}</p>
+        </div>
+
+        <!-- Missing Skills -->
+        <div class="skill-section">
+            <h3>Missing Skills</h3>
+            <p>{{ record.missing_skills or "No missing skills" }}</p>
+        </div>
+
+        <!-- Job Description -->
+        <div class="skill-section">
+            <h3>Job Description</h3>
+
+            <div class="resume-text">
+                <pre>{{ record.job_description }}</pre>
+            </div>
+        </div>
+
+        <a href="/dashboard" class="btn">Back to Dashboard</a>
+
+        <a href="/" class="btn">Back to Home</a>
+
+    </section>
+
+</body>
+</html>
